@@ -82,7 +82,7 @@ spec:
           storage:
             data:
               name: "vaultwarden-data"
-              size: "20Gi"
+              size: "5Gi"
               class: "longhorn"
               path: "/data"
               accessMode: "ReadWriteOnce"
