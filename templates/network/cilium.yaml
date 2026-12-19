@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cilium
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # - repoURL: https://github.com/Yannik26/argo-secrets.git
+    #   path: network/cert-manager/
+    #   targetRevision: HEAD
+    # - repoURL: https://github.com/Yannik26/argo-infrastructure.git
+    #   path: network/cert-manager/
+    #   targetRevision: HEAD
+    - chart: cilium
+      repoURL: oci://quay.io/cilium/charts/cilium
+      targetRevision: v1.21.2 # Replace with the cert-manager version you'd like to install or upgrade to
+      helm:
+        values: |
+          operator:
+            replicas: 1
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+    syncOptions:
+      - CreateNamespace=true
