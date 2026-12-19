@@ -14,7 +14,7 @@ spec:
     #   targetRevision: HEAD
     - chart: cilium
       repoURL: oci://quay.io/cilium/charts/cilium
-      targetRevision: v1.20.6 # Replace with the cert-manager version you'd like to install or upgrade to
+      targetRevision: 1.20.6 # Replace with the cert-manager version you'd like to install or upgrade to
       helm:
         values: |
           operator:
