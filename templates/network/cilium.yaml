@@ -18,12 +18,12 @@ spec:
       helm:
         values: |
           bpf:
-            hostLegacyRouting: true
+            hostLegacyRouting: false
           cluster:
             name: default
           cni:
             customConf: false
-            install: true
+            # install: true
             uninstall: false
             # exclusive: false
             binPath: /var/lib/rancher/k3s/data/cni
@@ -36,8 +36,8 @@ spec:
           operator:
             replicas: 1
             unmanagedPodWatcher:
-              restart: false
-          policyEnforcementMode: never
+              restart: true
+          policyEnforcementMode: default
           routingMode: tunnel
           tunnelPort: 8473
           tunnelProtocol: vxlan
