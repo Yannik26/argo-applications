@@ -22,8 +22,12 @@ spec:
           cluster:
             name: default
           cni:
+            confPath: /var/lib/rancher/k3s/agent/etc/cni/net.d/
             customConf: true
             uninstall: false
+            exclusive: false
+            binPath: /var/lib/rancher/k3s/data/cni
+            confPath: /var/lib/rancher/k3s/agent/etc/cni/net.d
           ipam:
             mode: cluster-pool
             operator:
